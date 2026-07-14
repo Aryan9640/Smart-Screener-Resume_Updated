@@ -1,4 +1,4 @@
-# 🤖 AI Resume Screener Pro
+# Smart Resume Screener
 
 An AI-powered Resume Screening and Recruitment Management System built with **Next.js, React, Express.js, TypeScript, PostgreSQL, Prisma, and JWT Authentication**.
 
