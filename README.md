@@ -1,26 +1,25 @@
 # Smart Resume Screener
 
-An AI-powered Resume Screening and Recruitment Management System built with **Next.js, React, Express.js, TypeScript, PostgreSQL, Prisma, and JWT Authentication**.
+An AI-powered Resume Screening and Candidate Matching System built with **FastAPI, Python, and Modern JavaScript**.
 
-The platform helps recruiters automate resume screening, manage job postings, analyze candidates, and identify the best applicants using AI-powered matching.
+The platform helps recruiters automate resume screening, manage job postings, analyze candidates, and identify the best applicants using AI-powered matching and skill gap analysis.
 
 ---
 
-# 🚀 Features
+# Features
 
 ## Authentication
 
 - Recruiter Registration
 - Secure Login
-- JWT Authentication
+- Session Management
 - Protected Routes
-- User Roles
 
 ---
 
 ## Dashboard
 
-- Modern SaaS Dashboard
+- Modern Dashboard UI
 - Recruitment Statistics
 - Resume Analytics
 - Candidate Overview
@@ -31,215 +30,194 @@ The platform helps recruiters automate resume screening, manage job postings, an
 
 ## Job Management
 
-- Create Jobs
-- View Jobs
-- Update Jobs
+- Create Job Postings
+- View Saved Jobs
 - Delete Jobs
 - Job Description Management
+- Reuse Job Descriptions for Screening
 
 ---
 
 ## Candidate Management
 
 - Candidate List
-- Resume Upload
+- Resume Upload (PDF, DOCX, Images)
 - Candidate Details
 - AI Match Score
 - Skill Analysis
+- Talent Pool
 
 ---
 
 ## AI Resume Screening
 
-- Resume Parsing
+- Resume Parsing (PDF, DOCX, Image OCR)
 - Skill Extraction
 - Resume Ranking
 - Job Matching
 - Match Percentage
 - Missing Skills Detection
+- Skill Gap Analysis
+- Improvement Guidance
+- LLM-Powered Semantic Scoring (OpenAI GPT)
+- Shortlisted Candidates with Justification
+
+---
+
+## Resume Builder
+
+- Live Resume Preview
+- Download/Print PDF
+- Professional Templates
+- Real-time Editing
+
+---
+
+## Analytics
+
+- Match Score Trends
+- Skill Match Split
+- Top Matched Skills
+- Bulk Ranking Charts
+- Visual Insights
 
 ---
 
 ## Responsive UI
 
-- Modern Glassmorphism Design
-- Framer Motion Animations
+- Modern Indigo & White Design
+- Smooth Animations
 - Mobile Responsive
-- Dark Ready UI
+- Dark-Ready Components
 - Professional Dashboard
 
 ---
 
-# 🛠 Tech Stack
+# Tech Stack
 
 ## Frontend
 
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS
-- shadcn/ui
-- Framer Motion
-- React Hook Form
-- Zod
-- Axios
-- TanStack React Query
-- Recharts
-- Lucide React
-- Sonner
+- HTML5
+- CSS3 (Custom Properties, Flexbox, Grid)
+- Vanilla JavaScript (ES6+)
+- Chart.js
+- LocalStorage for Session Management
 
 ---
 
 ## Backend
 
-- Node.js
-- Express.js
-- TypeScript
-- Prisma ORM
-- PostgreSQL
-- JWT Authentication
-- bcrypt
-- Multer
-- CORS
-- Helmet
-- Morgan
+- Python 3.10+
+- FastAPI
+- Uvicorn
+- OpenAI API (GPT-3.5-turbo)
+- scikit-learn
+- NLTK
+- pdfplumber / pdf2image / pytesseract
+- docx2txt
+- ReportLab
 
 ---
 
-# 📁 Project Structure
+# Project Structure
 
 ```
-AI-Resume-Screener-Pro
+SmartResumeScreener/
 │
-├── client/
-│   ├── app/
-│   │   ├── dashboard/
-│   │   ├── login/
-│   │   ├── jobs/
-│   │   ├── candidates/
-│   │   └── analysis/
-│   │
-│   ├── components/
-│   │   ├── dashboard/
-│   │   ├── charts/
-│   │   └── ui/
-│   │
-│   ├── lib/
-│   └── public/
+├── frontend/
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   └── uploads/
 │
-├── server/
-│   ├── prisma/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   ├── utils/
-│   │   ├── app.ts
-│   │   └── server.ts
-│   │
-│   └── package.json
+├── backend/
+│   ├── main.py
+│   ├── analyzer.py
+│   ├── skill_gap.py
+│   ├── resume_parser.py
+│   ├── report_gen.py
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── reports/
+│   └── *.pdf
 │
 └── README.md
 ```
 
 ---
 
-# ⚙ Installation
+# Installation
 
 ## Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/AI-Resume-Screener-Pro.git
+git clone https://github.com/yourusername/SmartResumeScreener.git
 ```
 
 ```bash
-cd AI-Resume-Screener-Pro
+cd SmartResumeScreener
 ```
 
 ---
 
-# Backend Setup
+## Backend Setup
 
 ```bash
-cd server
+cd backend
+```
+
+Create virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate virtual environment
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Mac/Linux:**
+```bash
+source venv/bin/activate
 ```
 
 Install packages
 
 ```bash
-npm install
+pip install -r requirements.txt
 ```
 
-Create
-
-```
-.env
-```
-
-Example
+Create `.env` file
 
 ```env
-DATABASE_URL="postgresql://postgres:password@localhost:5432/resume_screener"
-
-JWT_SECRET=your_secret_key
-
-PORT=5001
+OPENAI_API_KEY=your_openai_api_key_here
 ```
 
-Run Prisma
+Start backend server
 
 ```bash
-npx prisma migrate dev
-```
-
-Generate Prisma Client
-
-```bash
-npx prisma generate
-```
-
-Start backend
-
-```bash
-npm run dev
+uvicorn main:app --reload
 ```
 
 Backend runs on
 
 ```
-http://localhost:5001
+http://localhost:8000
 ```
 
 ---
 
-# Frontend Setup
+## Frontend Setup
+
+Open `frontend/index.html` directly in a browser, or serve with any static file server:
 
 ```bash
-cd client
-```
-
-Install packages
-
-```bash
-npm install
-```
-
-Create
-
-```
-.env.local
-```
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5001/api
-```
-
-Run
-
-```bash
-npm run dev
+cd frontend
+python -m http.server 3000
 ```
 
 Frontend runs on
@@ -252,61 +230,54 @@ http://localhost:3000
 
 # API Endpoints
 
-## Authentication
+## Health Check
 
 | Method | Endpoint | Description |
 |---------|----------|-------------|
-| POST | /api/auth/register | Register User |
-| POST | /api/auth/login | Login User |
-| GET | /api/auth/me | Current User |
+| GET | /api/health | Health Check |
 
 ---
 
-## Jobs
+## Resume Analysis
 
-| Method | Endpoint |
-|---------|----------|
-| GET | /api/jobs |
-| POST | /api/jobs |
-| PUT | /api/jobs/:id |
-| DELETE | /api/jobs/:id |
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | /api/upload-single | Upload Single Resume |
+| POST | /api/upload-bulk | Upload Multiple Resumes |
 
 ---
 
-## Candidates
+## Reports
 
-| Method | Endpoint |
-|---------|----------|
-| GET | /api/candidates |
-| POST | /api/candidates |
-| GET | /api/candidates/:id |
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /api/download-report/{filename} | Download PDF Report |
 
 ---
 
-## Dashboard
+# How It Works
 
-| Method | Endpoint |
-|---------|----------|
-| GET | /api/dashboard |
-
----
-
-# Screens
-
-- Login
-- Dashboard
-- Jobs
-- Candidates
-- Resume Upload
-- Candidate Analysis
+1. **Upload Resume** - User uploads resume (PDF, DOCX, or Image)
+2. **Job Description** - User enters or selects a saved job description
+3. **AI Analysis** - System parses resume and analyzes match using:
+   - TF-IDF Semantic Similarity
+   - Skill-based Matching
+   - LLM-powered Scoring (if OpenAI key is configured)
+4. **Results** - Displays:
+   - Match Score
+   - Matched/Missing Skills
+   - Skill Gap Analysis
+   - Improvement Guidance
+   - Recommended Jobs
+   - LLM Justification (if available)
+5. **Shortlist** - Candidates with score >= 70% are automatically shortlisted with justification
 
 ---
 
 # Future Improvements
 
 - OpenAI Resume Analysis
-- Resume PDF Parsing
-- OCR Support
+- Resume PDF Parsing with OCR
 - Email Notifications
 - Interview Scheduling
 - Recruiter Analytics
@@ -321,12 +292,11 @@ http://localhost:3000
 
 # Security
 
-- JWT Authentication
-- Password Hashing using bcrypt
-- Helmet Security
 - CORS Protection
-- Input Validation with Zod
-- Environment Variables
+- Input Validation
+- Environment Variables for API Keys
+- Secure File Upload Handling
+- Session Management
 
 ---
 
@@ -344,4 +314,7 @@ This project is licensed under the MIT License.
 
 ---
 
-# ⭐ If you found this project useful, don't forget to star the repository!
+# Star
+
+If you found this project useful, don't forget to star the repository!
+
